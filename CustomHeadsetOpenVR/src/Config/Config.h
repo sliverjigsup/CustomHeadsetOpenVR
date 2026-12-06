@@ -212,6 +212,13 @@ public:
 		bool hardwareIpd = false;
 		// horizontal offset in mm to shift both eyes to the right
 		double horizontalIPDOffset = 0.0;
+		// per-eye display offsets in percent (same 0 to 100 scale as the distortion profile offsets)
+		// these shift only that eye's image on the display to correct panel/lens misalignment
+		// unlike the distortion profile offsets, X is a plain translation (same direction for both eyes, not mirrored)
+		double displayOffsetXLeft = 0.0;
+		double displayOffsetYLeft = 0.0;
+		double displayOffsetXRight = 0.0;
+		double displayOffsetYRight = 0.0;
 		// minimum black levels from 0 to 1
 		double blackLevel = 0;
 		// tint the display this color

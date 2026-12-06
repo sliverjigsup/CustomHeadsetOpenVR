@@ -55,6 +55,18 @@ void parseBaseHeadsetConfig(json headsetData, Config::BaseHeadsetConfig& headset
 	if(headsetData["horizontalIPDOffset"].is_number()){
 		headsetConfig.horizontalIPDOffset = headsetData["horizontalIPDOffset"].get<double>();
 	}
+	if(headsetData["displayOffsetXLeft"].is_number()){
+		headsetConfig.displayOffsetXLeft = headsetData["displayOffsetXLeft"].get<double>();
+	}
+	if(headsetData["displayOffsetYLeft"].is_number()){
+		headsetConfig.displayOffsetYLeft = headsetData["displayOffsetYLeft"].get<double>();
+	}
+	if(headsetData["displayOffsetXRight"].is_number()){
+		headsetConfig.displayOffsetXRight = headsetData["displayOffsetXRight"].get<double>();
+	}
+	if(headsetData["displayOffsetYRight"].is_number()){
+		headsetConfig.displayOffsetYRight = headsetData["displayOffsetYRight"].get<double>();
+	}
 	if(headsetData["blackLevel"].is_number()){
 		headsetConfig.blackLevel = headsetData["blackLevel"].get<double>();
 	}
@@ -602,6 +614,10 @@ ordered_json baseHeadsetInfo(Config::BaseHeadsetConfig& headsetConfig){
 		{"ipdOffset", headsetConfig.ipdOffset},
 		{"hardwareIpd", headsetConfig.hardwareIpd},
 		{"horizontalIPDOffset", headsetConfig.horizontalIPDOffset},
+		{"displayOffsetXLeft", headsetConfig.displayOffsetXLeft},
+		{"displayOffsetYLeft", headsetConfig.displayOffsetYLeft},
+		{"displayOffsetXRight", headsetConfig.displayOffsetXRight},
+		{"displayOffsetYRight", headsetConfig.displayOffsetYRight},
 		{"blackLevel", headsetConfig.blackLevel},
 		{"colorMultiplier", {
 			{"r", headsetConfig.colorMultiplier.r},

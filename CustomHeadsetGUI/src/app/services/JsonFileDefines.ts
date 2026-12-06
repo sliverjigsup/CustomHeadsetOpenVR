@@ -121,6 +121,10 @@ export type BaseHeadsetConfig = {
   ipd: number;
   ipdOffset: number;
   horizontalIPDOffset: number;
+  displayOffsetXLeft: number;
+  displayOffsetYLeft: number;
+  displayOffsetXRight: number;
+  displayOffsetYRight: number;
   blackLevel: number;
   colorMultiplier: LinearColor;
   distortionProfile: string;

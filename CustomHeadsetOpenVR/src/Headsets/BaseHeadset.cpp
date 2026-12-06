@@ -580,6 +580,10 @@ void BaseHeadsetShim::UpdateSettings(){
 	distortionProfileConstructor.distortionSettings.fovZoom = (float)GetConfig().fovZoom;
 	distortionProfileConstructor.distortionSettings.flatFovZoom = (float)GetConfig().flatFovZoom;
 	distortionProfileConstructor.distortionSettings.fovClamping = GetConfig().fovClamping;
+	distortionProfileConstructor.distortionSettings.displayOffsetXLeft = (float)GetConfig().displayOffsetXLeft;
+	distortionProfileConstructor.distortionSettings.displayOffsetYLeft = (float)GetConfig().displayOffsetYLeft;
+	distortionProfileConstructor.distortionSettings.displayOffsetXRight = (float)GetConfig().displayOffsetXRight;
+	distortionProfileConstructor.distortionSettings.displayOffsetYRight = (float)GetConfig().displayOffsetYRight;
 	if(GetConfig().fovBurnInPrevention){
 		float fovBurnInOffsetX = std::max(std::min((float)driverConfigLoader.info.renderFovMaxX - (float)GetConfig().maxFovX, fovBurnInOffset), 0.0f);
 		float fovBurnInOffsetY = std::max(std::min((float)driverConfigLoader.info.renderFovMaxY - (float)GetConfig().maxFovY, fovBurnInOffset), 0.0f);
@@ -597,12 +601,20 @@ void BaseHeadsetShim::UpdateSettings(){
 	shouldReInitializeDistortion |= GetConfigOld().renderResolutionMultiplierY != GetConfig().renderResolutionMultiplierY;
 	shouldReInitializeDistortion |= GetConfigOld().fovBurnInPrevention != GetConfig().fovBurnInPrevention;
 	shouldReInitializeDistortion |= GetConfigOld().fovClamping != GetConfig().fovClamping;
+	shouldReInitializeDistortion |= GetConfigOld().displayOffsetXLeft != GetConfig().displayOffsetXLeft;
+	shouldReInitializeDistortion |= GetConfigOld().displayOffsetYLeft != GetConfig().displayOffsetYLeft;
+	shouldReInitializeDistortion |= GetConfigOld().displayOffsetXRight != GetConfig().displayOffsetXRight;
+	shouldReInitializeDistortion |= GetConfigOld().displayOffsetYRight != GetConfig().displayOffsetYRight;
 	shouldReInitializeDistortion = shouldReInitializeDistortion && driverConfig.hasBeenUpdated;
 	
 	std::lock_guard<std::mutex> lock(distortionProfileLock);
 	bool loadedNewDistortionProfile = distortionProfileConstructor.LoadDistortionProfile(GetConfig().distortionProfile);
 	bool shouldUpdateDistortion = loadedNewDistortionProfile || shouldReInitializeDistortion;
 	shouldUpdateDistortion |= GetConfigOld().distortionZoom != GetConfig().distortionZoom;
+	shouldUpdateDistortion |= GetConfigOld().displayOffsetXLeft != GetConfig().displayOffsetXLeft;
+	shouldUpdateDistortion |= GetConfigOld().displayOffsetYLeft != GetConfig().displayOffsetYLeft;
+	shouldUpdateDistortion |= GetConfigOld().displayOffsetXRight != GetConfig().displayOffsetXRight;
+	shouldUpdateDistortion |= GetConfigOld().displayOffsetYRight != GetConfig().displayOffsetYRight;
 	shouldUpdateDistortion |= GetConfigOld().subpixelShift != GetConfig().subpixelShift;
 	shouldUpdateDistortion |= GetConfigOld().subpixelOffsets != GetConfig().subpixelOffsets;
 	shouldUpdateDistortion |= GetConfigOld().distortionMeshResolution != GetConfig().distortionMeshResolution;
