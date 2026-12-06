@@ -1,3 +1,23 @@
+# CustomHeadsetOpenVR（カスタム版フォーク）
+
+> **注意:** これは [sboys3/CustomHeadsetOpenVR](https://github.com/sboys3/CustomHeadsetOpenVR) を個人的にフォークして改造したものです。本家の公式リリースではありません。
+
+## 本家からの変更点
+
+### 片目ごとの表示オフセット（Per-eye Display Offset）
+
+パネルやレンズの取り付けズレを補正するため、表示する映像そのものを左右の目ごとに独立して上下・左右へずらせるようにしました。本家の設定では左右対称のオフセットしかできなかったものを、片目ずつ調整できるようにした改造です。
+
+- ヘッドセット設定に次の4項目を追加（単位は％、デフォルトはすべて 0 で従来どおりの表示）
+  - `displayOffsetXLeft` / `displayOffsetYLeft`（左目）
+  - `displayOffsetXRight` / `displayOffsetYRight`（右目）
+- GUI のヘッドセット設定ページにスライダーを追加（「Horizontal IPD Offset」の下、範囲 ±5％、刻み 0.1％）
+  - Left Eye Display Offset Y / Right Eye Display Offset Y / Left Eye Display Offset X / Right Eye Display Offset X
+- 対応する歪み補正プロファイルは Radial Bezier と None です（Pimax Builtin プロファイルには適用されません）
+- 大きくずらしすぎると画面の端が欠けることがあります
+
+---
+
 # CustomHeadsetOpenVR
 This is a custom headset driver for SteamVR that allows several to operate as native SteamVR headsets. It provides significant image customization to all native SteamVR headsets through the custom shader.  
 
