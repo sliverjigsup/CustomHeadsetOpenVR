@@ -33,6 +33,14 @@ public:
 	};
 	
 	virtual Point2D ComputeDistortion(vr::EVREye eEye, ColorChannel colorChannel, float fU, float fV) override{
+		// per-eye display offsets from the headset config (plain translation of only this eye's image)
+		if(eEye == vr::Eye_Left){
+			fU += displayOffsetXLeft / 100.0f;
+			fV += displayOffsetYLeft / 100.0f;
+		}else{
+			fU += displayOffsetXRight / 100.0f;
+			fV += displayOffsetYRight / 100.0f;
+		}
 		return {fU, fV};
 	};
 };

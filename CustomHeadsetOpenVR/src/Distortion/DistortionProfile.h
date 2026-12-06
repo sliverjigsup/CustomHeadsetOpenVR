@@ -39,6 +39,12 @@ public:
 	bool fovClamping = true;
 	// additional eye rotation offset in degrees to apply on top of the headset's eye rotation. this can be used to match existing profiles when a new one is asymmetric.
 	float eyeRotationOffset = 0.0f;
+	// per-eye display offsets in percent, copied from the headset config (see BaseHeadsetConfig)
+	// plain per-eye translation of the image to correct panel/lens misalignment
+	float displayOffsetXLeft = 0.0f;
+	float displayOffsetYLeft = 0.0f;
+	float displayOffsetXRight = 0.0f;
+	float displayOffsetYRight = 0.0f;
 	
 	
 	

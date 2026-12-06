@@ -694,6 +694,78 @@
       </div>
     </div>
 
+    <!-- Left Eye Display Offset Y -->
+    <div class="field">
+      <div class="title">
+        <span i18n>Left Eye Display Offset Y</span>
+        <app-field-tip i18n-info
+            info="Shifts only the left eye image up or down by the specified percent of the display. Use this to correct vertical panel or lens misalignment. If the image moves the opposite way, use the opposite sign." />
+        <app-reset-button [canReset]="settings.displayOffsetYLeft !== defaults.displayOffsetYLeft"
+            (resetClick)="resetOption('displayOffsetYLeft')"></app-reset-button>
+      </div>
+      <div class="control">
+        <input matInput [(ngModel)]="settings.displayOffsetYLeft" step="0.1" (ngModelChange)="saveConfigSettings()"
+            type="number">
+        <mat-slider max="5" min="-5" step="0.1" showTickMarks>
+          <input matSliderThumb [(ngModel)]="settings.displayOffsetYLeft" (ngModelChange)="saveConfigSettings()">
+        </mat-slider>
+      </div>
+    </div>
+
+    <!-- Right Eye Display Offset Y -->
+    <div class="field">
+      <div class="title">
+        <span i18n>Right Eye Display Offset Y</span>
+        <app-field-tip i18n-info
+            info="Shifts only the right eye image up or down by the specified percent of the display. Use this to correct vertical panel or lens misalignment. If the image moves the opposite way, use the opposite sign." />
+        <app-reset-button [canReset]="settings.displayOffsetYRight !== defaults.displayOffsetYRight"
+            (resetClick)="resetOption('displayOffsetYRight')"></app-reset-button>
+      </div>
+      <div class="control">
+        <input matInput [(ngModel)]="settings.displayOffsetYRight" step="0.1" (ngModelChange)="saveConfigSettings()"
+            type="number">
+        <mat-slider max="5" min="-5" step="0.1" showTickMarks>
+          <input matSliderThumb [(ngModel)]="settings.displayOffsetYRight" (ngModelChange)="saveConfigSettings()">
+        </mat-slider>
+      </div>
+    </div>
+
+    <!-- Left Eye Display Offset X -->
+    <div class="field">
+      <div class="title">
+        <span i18n>Left Eye Display Offset X</span>
+        <app-field-tip i18n-info
+            info="Shifts only the left eye image sideways by the specified percent of the display. Use this to correct horizontal panel or lens misalignment. If the image moves the opposite way, use the opposite sign." />
+        <app-reset-button [canReset]="settings.displayOffsetXLeft !== defaults.displayOffsetXLeft"
+            (resetClick)="resetOption('displayOffsetXLeft')"></app-reset-button>
+      </div>
+      <div class="control">
+        <input matInput [(ngModel)]="settings.displayOffsetXLeft" step="0.1" (ngModelChange)="saveConfigSettings()"
+            type="number">
+        <mat-slider max="5" min="-5" step="0.1" showTickMarks>
+          <input matSliderThumb [(ngModel)]="settings.displayOffsetXLeft" (ngModelChange)="saveConfigSettings()">
+        </mat-slider>
+      </div>
+    </div>
+
+    <!-- Right Eye Display Offset X -->
+    <div class="field">
+      <div class="title">
+        <span i18n>Right Eye Display Offset X</span>
+        <app-field-tip i18n-info
+            info="Shifts only the right eye image sideways by the specified percent of the display. Use this to correct horizontal panel or lens misalignment. If the image moves the opposite way, use the opposite sign." />
+        <app-reset-button [canReset]="settings.displayOffsetXRight !== defaults.displayOffsetXRight"
+            (resetClick)="resetOption('displayOffsetXRight')"></app-reset-button>
+      </div>
+      <div class="control">
+        <input matInput [(ngModel)]="settings.displayOffsetXRight" step="0.1" (ngModelChange)="saveConfigSettings()"
+            type="number">
+        <mat-slider max="5" min="-5" step="0.1" showTickMarks>
+          <input matSliderThumb [(ngModel)]="settings.displayOffsetXRight" (ngModelChange)="saveConfigSettings()">
+        </mat-slider>
+      </div>
+    </div>
+
     <!-- Subpixel Shift -->
     <div class="field">
       <div class="title">

@@ -539,6 +539,16 @@ Point2D RadialBezierDistortionProfile::ComputeDistortion(vr::EVREye eEye, ColorC
 		fU -= offsetX / 100.0f;
 	}
 	fV += offsetY / 100.0f;
+	// per-eye display offsets from the headset config, on top of the symmetric offsets above
+	// plain translation of only this eye's image (X is the same direction for both eyes, not mirrored)
+	// note: fU/fV are input-side coordinates, so the visible image may move opposite to the sign; flip the sign if so
+	if(eEye == vr::Eye_Left){
+		fU += displayOffsetXLeft / 100.0f;
+		fV += displayOffsetYLeft / 100.0f;
+	}else{
+		fU += displayOffsetXRight / 100.0f;
+		fV += displayOffsetYRight / 100.0f;
+	}
 	
 	// convert to radius and unit vector
 	float radius = std::sqrt(fU * fU + fV * fV);

@@ -730,6 +730,10 @@ void DistortionProfileConstructor::ReInitializeProfile(){
 	profile->fovZoom = distortionSettings.fovZoom;
 	profile->flatFovZoom = distortionSettings.flatFovZoom;
 	profile->fovClamping = distortionSettings.fovClamping;
+	profile->displayOffsetXLeft = distortionSettings.displayOffsetXLeft;
+	profile->displayOffsetYLeft = distortionSettings.displayOffsetYLeft;
+	profile->displayOffsetXRight = distortionSettings.displayOffsetXRight;
+	profile->displayOffsetYRight = distortionSettings.displayOffsetYRight;
 	if(profile->fovZoom == 0.0f){
 		// avoid division by zero in calculations because invalid distortion data can prevent the compositor from starting
 		profile->fovZoom = 1.0f; 
